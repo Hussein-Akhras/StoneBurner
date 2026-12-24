@@ -100,7 +100,6 @@ class StoneBurner(cmd.Cmd):
         print()
         return True
 
-
 if __name__ == '__main__':
     StoneBurner().cmdloop()
 
