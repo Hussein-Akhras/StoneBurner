@@ -90,6 +90,28 @@ class StoneBurner(cmd.Cmd):
         if result.returncode != 0:
             print("[!] Listener failed")
             return
+        
+    def do_curla(self, arg):
+        """Looks for writeable directories using curl"""
+        args = shlex.split(arg) 
+        if len(args)!=2 :
+            print("Please supply a wordlist and an ip ")
+
+        Target,wordlist = args
+
+
+        script = os.path.join("Curl&shell.sh")
+
+        result = subprocess.run(["bash", script, Target,wordlist])
+
+        if result.returncode != 0:
+            print("[!] Operation failed")
+            return
+
+
+        
+
+
 
     def do_exit(self, arg):
         """Exit StoneBurner"""
