@@ -100,7 +100,7 @@ class StoneBurner(cmd.Cmd):
         Target,wordlist = args
 
 
-        script = os.path.join("Curl&shell.sh")
+        script = os.path.join(BASE_DIR,"curla.sh")
 
         result = subprocess.run(["bash", script, Target,wordlist])
 
